@@ -13,6 +13,7 @@ import (
 )
 
 const (
+	BackendNone      = "NONE"
 	BackendCVS       = "cvs"
 	BackendGIT       = "git"
 	BackendJUJUTSU   = "jj"
@@ -26,12 +27,12 @@ var (
 )
 
 type Config struct {
-	Backend string `json:"backend"`
+	Backend string `json:"-"`
 }
 
 func NewDefaultConfig() Config {
 	return Config{
-		Backend: BackendGIT,
+		Backend: detectBackend(),
 	}
 }
 
@@ -46,9 +47,7 @@ func configCommand(cmd *cliflags.Command) {
 		configFilePath = getConfigFileDefault()
 	}
 
-	data, err := json.Marshal(Config{
-		Backend: flags.Backend,
-	})
+	data, err := json.Marshal(Config{})
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -93,10 +92,50 @@ func loadConfigFromFile(configFilePath string) (Config, error) {
 			var config Config
 			err = json.Unmarshal(data, &config)
 			if err == nil {
+				config.Backend = detectBackend()
 				return config, nil
 			}
 		}
 	}
 
 	return Config{}, fmt.Errorf("can't load config")
+}
+
+func detectBackend() string {
+	cwd, err := os.Getwd()
+	if err != nil {
+		return BackendNone
+	}
+
+	info, err := os.Stat(filepath.Join(cwd, ".cvs"))
+	if err == nil && info.IsDir() {
+		return BackendGIT
+	}
+
+	info, err = os.Stat(filepath.Join(cwd, ".git"))
+	if err == nil && info.IsDir() {
+		return BackendGIT
+	}
+
+	info, err = os.Stat(filepath.Join(cwd, ".jj"))
+	if err == nil && info.IsDir() {
+		return BackendGIT
+	}
+
+	info, err = os.Stat(filepath.Join(cwd, ".hg"))
+	if err == nil && info.IsDir() {
+		return BackendGIT
+	}
+
+	info, err = os.Stat(filepath.Join(cwd, ".pf"))
+	if err == nil && info.IsDir() {
+		return BackendGIT
+	}
+
+	info, err = os.Stat(filepath.Join(cwd, ".svn"))
+	if err == nil && info.IsDir() {
+		return BackendGIT
+	}
+
+	return BackendNone
 }

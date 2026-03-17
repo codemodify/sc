@@ -32,6 +32,5 @@ type ChangeCommitFlags struct {
 }
 
 type ConfigFlags struct {
-	Backend string `flagName:"backend" flagDefault:"git" flagDescription:"backend"`
-	Default bool   `flagName:"default" flagDefault:"false" flagDescription:"true sets config in ~/.config/sc.json"`
+	Default bool `flagName:"default" flagDefault:"false" flagDescription:"true sets config in ~/.config/sc.json"`
 }
