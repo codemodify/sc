@@ -8,10 +8,10 @@ import (
 	"github.com/codemodify/sc/spec"
 )
 
-func (g *Git) BranchSwitch(flags spec.BranchSwitchFlags) error {
-	branchSource := gitCommandBranchListLocal
+func (g *git) BranchSwitch(flags spec.BranchSwitchFlags) error {
+	branchSource := cmdBranchListLocal
 	if flags.Remote {
-		branchSource = gitCommandBranchListRemote
+		branchSource = cmdBranchListRemote
 	}
 
 	out, err := helpers.RunCommandWithOutput(branchSource)
@@ -21,7 +21,7 @@ func (g *Git) BranchSwitch(flags spec.BranchSwitchFlags) error {
 
 	for _, b := range spec.NewBranchesFromOutput(out) {
 		if b.Name == flags.Name {
-			cmd := append([]string{}, gitCommandBranchSwitch...)
+			cmd := append([]string{}, cmdBranchSwitch...)
 			if flags.Remote {
 				localName := flags.Name
 				if strings.Contains(flags.Name, "/") {

@@ -7,18 +7,18 @@ import (
 	"github.com/codemodify/sc/spec"
 )
 
-func (g *Git) BranchDelete(flags spec.BranchDeleteFlags) error {
+func (g *git) BranchDelete(flags spec.BranchDeleteFlags) error {
 	if flags.Local {
-		cmd := gitCommandBranchDeleteLocal
+		cmd := cmdBranchDeleteLocal
 		if flags.Force {
-			cmd = gitCommandBranchDeleteLocalForce
+			cmd = cmdBranchDeleteLocalForce
 		}
 		if out, err := helpers.RunCommandWithOutput(append(cmd, flags.Name)); err != nil {
 			fmt.Println("local:", out)
 		}
 	}
 	if flags.Remote {
-		if out, err := helpers.RunCommandWithOutput(append(gitCommandBranchDeleteRemote, flags.Name)); err != nil {
+		if out, err := helpers.RunCommandWithOutput(append(cmdBranchDeleteRemote, flags.Name)); err != nil {
 			fmt.Println("remote:", out)
 		}
 	}

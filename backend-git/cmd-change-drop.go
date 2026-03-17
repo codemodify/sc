@@ -5,11 +5,11 @@ import (
 	"github.com/codemodify/sc/spec"
 )
 
-func (g *Git) ChangeDrop(flags spec.ChangeFileFlags) error {
+func (g *git) ChangeDrop(flags spec.ChangeFileFlags) error {
 	file := flags.File
 	if file == "*" {
 		file = "."
 	}
-	_, err := helpers.RunCommandWithOutput(append(gitCommandChangeDrop, file))
+	_, err := helpers.RunCommandWithOutput(append(cmdChangeDrop, file))
 	return err
 }

@@ -7,22 +7,22 @@ import (
 	"github.com/codemodify/sc/spec"
 )
 
-func (g *Git) BranchList(flags spec.BranchListFlags) ([]spec.Branch, []spec.Branch, map[string]string, error) {
-	localBranches := []spec.Branch{}
-	remoteBranches := []spec.Branch{}
+func (g *git) BranchList(flags spec.BranchListFlags) ([]spec.Branch, []spec.Branch, map[string]string, error) {
+	local := []spec.Branch{}
+	remote := []spec.Branch{}
 	localToRemote := map[string]string{}
 
 	if flags.Local {
-		if out, err := helpers.RunCommandWithOutput(gitCommandBranchListLocal); err == nil {
-			localBranches = spec.NewBranchesFromOutput(out)
+		if out, err := helpers.RunCommandWithOutput(cmdBranchListLocal); err == nil {
+			local = spec.NewBranchesFromOutput(out)
 		}
 	}
 
 	if flags.Remote {
-		helpers.RunCommandWithOutput(gitCommandFetchBranches)
-		if out, err := helpers.RunCommandWithOutput(gitCommandBranchListRemote); err == nil {
-			remoteBranches = spec.NewBranchesFromOutput(out)
-			if out, err := helpers.RunCommandWithOutput(gitCommandBranchLocalToRemote); err == nil {
+		helpers.RunCommandWithOutput(cmdFetchBranches)
+		if out, err := helpers.RunCommandWithOutput(cmdBranchListRemote); err == nil {
+			remote = spec.NewBranchesFromOutput(out)
+			if out, err := helpers.RunCommandWithOutput(cmdBranchLocalToRemote); err == nil {
 				for line := range strings.SplitSeq(out, "\n") {
 					line = strings.TrimSpace(strings.ReplaceAll(line, "'", ""))
 					parts := strings.Split(line, "->")
@@ -39,5 +39,5 @@ func (g *Git) BranchList(flags spec.BranchListFlags) ([]spec.Branch, []spec.Bran
 		}
 	}
 
-	return localBranches, remoteBranches, localToRemote, nil
+	return local, remote, localToRemote, nil
 }

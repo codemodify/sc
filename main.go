@@ -19,9 +19,7 @@ func main() {
 }
 
 func appCode() error {
-	rootCommand := cmd.InitCommands(git.New())
-
-	return rootCommand.Execute()
+	return cmd.InitCommands(git.New()).Execute()
 }
 
 func appCrashHandler(err interface{}, stack []callstack.Frame) {

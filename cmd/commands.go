@@ -30,12 +30,20 @@ func InitCommands(backend spec.Backend) *cliflags.Command {
 	changeCommand.AddCommand(changePushCommand(backend))
 	changeCommand.AddCommand(changePullCommand(backend))
 
+	configCommand := &cliflags.Command{
+		Name:        "config",
+		Description: "app config",
+		Handler:     configCommand,
+	}
+
 	appRootCommand := &cliflags.Command{
 		Name:        filepath.Base(os.Args[0]),
 		Description: "Source Control Made Easy",
 	}
 	appRootCommand.AddCommand(branchCommand)
 	appRootCommand.AddCommand(changeCommand)
+
+	appRootCommand.AddCommand(configCommand)
 
 	return appRootCommand
 }

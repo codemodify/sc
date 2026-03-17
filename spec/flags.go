@@ -30,3 +30,8 @@ type ChangeFileFlags struct {
 type ChangeCommitFlags struct {
 	Note string `flagName:"note" flagRequired:"true" flagDescription:"change notes"`
 }
+
+type ConfigFlags struct {
+	Backend string `flagName:"backend" flagDefault:"git" flagDescription:"backend"`
+	Default bool   `flagName:"default" flagDefault:"false" flagDescription:"true sets config in ~/.config/sc.json"`
+}
