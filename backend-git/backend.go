@@ -23,4 +23,6 @@ var (
 
 type git struct{}
 
-func New() *git { return &git{} }
+func New() *git {
+	return &git{}
+}
