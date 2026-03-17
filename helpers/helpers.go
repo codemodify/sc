@@ -1,4 +1,4 @@
-package main
+package helpers
 
 import (
 	"bytes"
@@ -6,7 +6,7 @@ import (
 	"os/exec"
 )
 
-func runCommandWithOutput(commandWithArgs []string) (string, error) {
+func RunCommandWithOutput(commandWithArgs []string) (string, error) {
 	cmdToRun := exec.Command(commandWithArgs[0])
 	if len(commandWithArgs) > 1 {
 		cmdToRun.Args = append(cmdToRun.Args, commandWithArgs[1:]...)

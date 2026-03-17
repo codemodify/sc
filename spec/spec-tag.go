@@ -1,4 +1,4 @@
-package main
+package spec
 
 type Tag struct {
 	Name string

@@ -3,6 +3,7 @@ package main
 import (
 	"log"
 
+	"github.com/codemodify/sc/cmd"
 	"goframework.io/app"
 	"goframework.io/callstack"
 )
@@ -16,7 +17,7 @@ func main() {
 }
 
 func appCode() error {
-	rootCommand := initCommands()
+	rootCommand := cmd.InitCommands()
 
 	return rootCommand.Execute()
 }
