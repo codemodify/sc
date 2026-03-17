@@ -1,39 +1,15 @@
 package git
 
 import (
-	"fmt"
-	"log"
-
 	"github.com/codemodify/sc/helpers"
-	"goframework.io/cliflags"
+	"github.com/codemodify/sc/spec"
 )
 
-type changeDropCommandFlags struct {
-	File string `flagName:"file" flagRequired:"true" flagDescription:"discard file"`
-}
-
-var ChangeDropCommand = &cliflags.Command{
-	Name:        "drop",
-	Description: "discard files from changes",
-	Handler:     changeDropHandler,
-	Flags:       changeDropCommandFlags{},
-}
-
-func changeDropHandler(command *cliflags.Command) {
-	flags, ok := command.Flags.(changeDropCommandFlags)
-	if !ok {
-		log.Fatalf("bad flags")
+func (g *Git) ChangeDrop(flags spec.ChangeFileFlags) error {
+	file := flags.File
+	if file == "*" {
+		file = "."
 	}
-
-	files := flags.File
-	if files == "*" {
-		files = "."
-	}
-
-	output, err := helpers.RunCommandWithOutput(append(gitCommandChangeDrop, files))
-	if err != nil {
-		fmt.Println(output)
-	}
-
-	ChangeListCommand.Handler(nil)
+	_, err := helpers.RunCommandWithOutput(append(gitCommandChangeDrop, file))
+	return err
 }

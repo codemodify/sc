@@ -1,23 +1,8 @@
 package git
 
-import (
-	"fmt"
+import "github.com/codemodify/sc/helpers"
 
-	"github.com/codemodify/sc/helpers"
-	"goframework.io/cliflags"
-)
-
-var ChangePushCommand = &cliflags.Command{
-	Name:        "push",
-	Description: "push local changes to remote",
-	Handler:     changePushHandler,
-}
-
-func changePushHandler(command *cliflags.Command) {
-	output, err := helpers.RunCommandWithOutput(gitCommandChangePush)
-	if err != nil {
-		fmt.Println(output)
-	}
-
-	ChangeListCommand.Handler(nil)
+func (g *Git) ChangePush() error {
+	_, err := helpers.RunCommandWithOutput(gitCommandChangePush)
+	return err
 }

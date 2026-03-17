@@ -4,37 +4,36 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/codemodify/sc/backend-git"
+	"github.com/codemodify/sc/spec"
 	"goframework.io/cliflags"
 )
 
-func InitCommands() *cliflags.Command {
+func InitCommands(backend spec.Backend) *cliflags.Command {
 	branchCommand := &cliflags.Command{
 		Name:        "branch",
 		Description: "operates on branches",
 	}
-	branchCommand.AddCommand(git.BranchListCommand)
-	branchCommand.AddCommand(git.BranchSwitchCommand)
-	branchCommand.AddCommand(git.BranchCreateCommand)
-	branchCommand.AddCommand(git.BranchDeleteCommand)
+	branchCommand.AddCommand(branchListCommand(backend))
+	branchCommand.AddCommand(branchSwitchCommand(backend))
+	branchCommand.AddCommand(branchCreateCommand(backend))
+	branchCommand.AddCommand(branchDeleteCommand(backend))
 
 	changeCommand := &cliflags.Command{
 		Name:        "change",
 		Description: "operates on changes",
 	}
-	changeCommand.AddCommand(git.ChangeListCommand)
-	changeCommand.AddCommand(git.ChangeAddCommand)
-	changeCommand.AddCommand(git.ChangeRemoveCommand)
-	changeCommand.AddCommand(git.ChangeDropCommand)
-	changeCommand.AddCommand(git.ChangeCommitCommand)
-	changeCommand.AddCommand(git.ChangePushCommand)
-	changeCommand.AddCommand(git.ChangePullCommand)
+	changeCommand.AddCommand(changeListCommand(backend))
+	changeCommand.AddCommand(changeAddCommand(backend))
+	changeCommand.AddCommand(changeRemoveCommand(backend))
+	changeCommand.AddCommand(changeDropCommand(backend))
+	changeCommand.AddCommand(changeCommitCommand(backend))
+	changeCommand.AddCommand(changePushCommand(backend))
+	changeCommand.AddCommand(changePullCommand(backend))
 
 	appRootCommand := &cliflags.Command{
 		Name:        filepath.Base(os.Args[0]),
 		Description: "Source Control Made Easy",
 	}
-
 	appRootCommand.AddCommand(branchCommand)
 	appRootCommand.AddCommand(changeCommand)
 

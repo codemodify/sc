@@ -1,19 +1,7 @@
 package git
 
-import (
-	"fmt"
+import "github.com/codemodify/sc/helpers"
 
-	"github.com/codemodify/sc/helpers"
-	"goframework.io/cliflags"
-)
-
-var ChangeListCommand = &cliflags.Command{
-	Name:        "list",
-	Description: "list changes",
-	Handler:     changeListHandler,
-}
-
-func changeListHandler(command *cliflags.Command) {
-	output, _ := helpers.RunCommandWithOutput(gitCommandChangeList)
-	fmt.Println(output)
+func (g *Git) ChangeList() (string, error) {
+	return helpers.RunCommandWithOutput(gitCommandChangeList)
 }

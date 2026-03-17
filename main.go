@@ -3,9 +3,11 @@ package main
 import (
 	"log"
 
-	"github.com/codemodify/sc/cmd"
 	"goframework.io/app"
 	"goframework.io/callstack"
+
+	git "github.com/codemodify/sc/backend-git"
+	"github.com/codemodify/sc/cmd"
 )
 
 var (
@@ -17,7 +19,7 @@ func main() {
 }
 
 func appCode() error {
-	rootCommand := cmd.InitCommands()
+	rootCommand := cmd.InitCommands(git.New())
 
 	return rootCommand.Execute()
 }

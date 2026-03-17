@@ -34,3 +34,7 @@ var (
 	gitCommandChangePush   = []string{"git", "push"}
 	gitCommandChangePull   = []string{"git", "pull"}
 )
+
+type Git struct{}
+
+func New() *Git { return &Git{} }
