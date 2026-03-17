@@ -8,7 +8,7 @@ import (
 	"goframework.io/cliflags"
 )
 
-func InitCommands(backend spec.Backend) *cliflags.Command {
+func InitCommands(backend spec.Backend, version string) *cliflags.Command {
 	branchCommand := &cliflags.Command{
 		Name:        "branch",
 		Description: "operates on branches",
@@ -44,6 +44,7 @@ func InitCommands(backend spec.Backend) *cliflags.Command {
 	appRootCommand.AddCommand(changeCommand)
 
 	appRootCommand.AddCommand(configCommand)
+	appRootCommand.AddCommand(versionCommand(version))
 
 	return appRootCommand
 }
