@@ -25,6 +25,7 @@ const (
 	k_command_icon_branch_switch = "\u21B9"
 	k_command_icon_branch_merge  = "\u2442"
 	k_command_icon_branch_rebase = "\u21B7"
+	k_command_icon_branch_pr     = "\u2197"
 
 	k_command_icon_commit_list = "\u2630"
 	k_command_icon_commit_pull = "\u2B07"

@@ -16,6 +16,7 @@ func branchCmd(backend spec.Backend) *cliflags.Command {
 	branchCommand.AddCommand(branchSwitchCommand(backend))
 	branchCommand.AddCommand(branchMergeCommand(backend))
 	branchCommand.AddCommand(branchRebaseCommand(backend))
+	branchCommand.AddCommand(branchPRCommand(backend))
 
 	return branchCommand
 }

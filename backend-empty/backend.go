@@ -32,6 +32,7 @@ func (thisRef *empty) BranchCreate(flags spec.BranchCreateFlags) error { return 
 func (thisRef *empty) BranchDelete(flags spec.BranchDeleteFlags) error { return unsupported() }
 func (thisRef *empty) BranchMerge(flags spec.BranchMergeFlags) error   { return unsupported() }
 func (thisRef *empty) BranchRebase(flags spec.BranchRebaseFlags) error { return unsupported() }
+func (thisRef *empty) BranchPR() (string, error)                       { return "", unsupported() }
 func (thisRef *empty) ChangeList() (string, error)                     { return "", unsupported() }
 func (thisRef *empty) ChangeDiff(flags spec.ChangeDiffFlags) (string, error) {
 	return "", unsupported()

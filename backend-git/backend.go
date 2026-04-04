@@ -26,6 +26,8 @@ var (
 	git_cmdBranchSwitch             = []string{"git", "switch"}
 	git_cmdBranchMerge              = []string{"git", "merge"}
 	git_cmdBranchRebase             = []string{"git", "rebase"}
+	git_cmdBranchPRBranch           = []string{"git", "rev-parse", "--abbrev-ref", "HEAD"}
+	git_cmdBranchPROriginHead       = []string{"git", "symbolic-ref", "--quiet", "--short", "refs/remotes/origin/HEAD"}
 
 	git_cmdCommitList       = []string{"git", "log", "--oneline", "--decorate"}
 	git_cmdCommitPull       = []string{"git", "pull"}

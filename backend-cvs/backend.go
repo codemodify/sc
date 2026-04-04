@@ -32,6 +32,7 @@ func (thisRef *cvs) BranchCreate(flags spec.BranchCreateFlags) error { return no
 func (thisRef *cvs) BranchDelete(flags spec.BranchDeleteFlags) error { return notImplemented() }
 func (thisRef *cvs) BranchMerge(flags spec.BranchMergeFlags) error   { return notImplemented() }
 func (thisRef *cvs) BranchRebase(flags spec.BranchRebaseFlags) error { return notImplemented() }
+func (thisRef *cvs) BranchPR() (string, error)                       { return "", notImplemented() }
 func (thisRef *cvs) ChangeList() (string, error)                     { return "", notImplemented() }
 func (thisRef *cvs) ChangeDiff(flags spec.ChangeDiffFlags) (string, error) {
 	return "", notImplemented()

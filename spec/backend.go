@@ -14,6 +14,7 @@ type Backend interface {
 	BranchSwitch(flags BranchSwitchFlags) error
 	BranchMerge(flags BranchMergeFlags) error
 	BranchRebase(flags BranchRebaseFlags) error
+	BranchPR() (string, error)
 
 	CommitList() (string, error)
 	CommitPull() error

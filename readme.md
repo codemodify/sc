@@ -48,6 +48,7 @@ _command_																			| _info_
 `sc branch switch --name feature-A`													| switch a `BRANCH`
 `sc branch merge  --name feature-A`													| merge  a `BRANCH`
 `sc branch rebase --name feature-A`													| rebase a `BRANCH`
+`sc branch pr`																		| print browser URL to create a `PR` from the current `BRANCH`
 &nbsp;																				| &nbsp;
 `sc commit list`																	| list local `COMMITS`
 `sc commit pull`																	| download + merge `COMMITS`

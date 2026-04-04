@@ -32,6 +32,7 @@ func (thisRef *hg) BranchCreate(flags spec.BranchCreateFlags) error { return not
 func (thisRef *hg) BranchDelete(flags spec.BranchDeleteFlags) error { return notImplemented() }
 func (thisRef *hg) BranchMerge(flags spec.BranchMergeFlags) error   { return notImplemented() }
 func (thisRef *hg) BranchRebase(flags spec.BranchRebaseFlags) error { return notImplemented() }
+func (thisRef *hg) BranchPR() (string, error)                       { return "", notImplemented() }
 func (thisRef *hg) ChangeList() (string, error)                     { return "", notImplemented() }
 func (thisRef *hg) ChangeDiff(flags spec.ChangeDiffFlags) (string, error) {
 	return "", notImplemented()
