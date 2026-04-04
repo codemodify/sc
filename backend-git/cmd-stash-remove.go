@@ -1,0 +1,19 @@
+package git
+
+import (
+	"github.com/codemodify/sc/helpers"
+	"github.com/codemodify/sc/spec"
+)
+
+func (g *git) StashRemove(flags spec.StashRemoveFlags) error {
+	stash, err := g.findStashByName(flags.Name)
+	if err != nil {
+		return err
+	}
+
+	file := normalizePathArg(flags.File)
+	cmd := append([]string{}, git_cmdRestoreFromSource...)
+	cmd = append(cmd, stash.Ref, "--", file)
+	_, err = helpers.RunCommandWithOutput(cmd)
+	return err
+}

@@ -1,28 +1,53 @@
 package git
 
+import "github.com/codemodify/sc/spec"
+
 var (
-	cmdFetchBranches            = []string{"git", "fetch", "--no-tags"}
-	cmdFetchTags                = []string{"git", "fetch", "--tags"}
-	cmdBranchListLocal          = []string{"git", "branch"}
-	cmdBranchListRemote         = []string{"git", "branch", "-r"}
-	cmdBranchLocalToRemote      = []string{"git", "for-each-ref", "--format='%(refname:short)->%(upstream:short)'", "refs/heads"}
-	cmdBranchSwitch             = []string{"git", "switch"}
-	cmdBranchCreate             = []string{"git", "switch", "-c"} // create and switch
-	cmdBranchCreateFromExisting = []string{"git", "branch"}       // create and switch "new-branch" from "existing-branch"
-	cmdBranchDeleteLocal        = []string{"git", "branch", "-d"}
-	cmdBranchDeleteLocalForce   = []string{"git", "branch", "-D"} // if there are unmerged commits
-	cmdBranchDeleteRemote       = []string{"git", "push", "origin", "--delete"}
-	cmdChangeList               = []string{"git", "status"}
-	cmdChangeAdd                = []string{"git", "add"}
-	cmdChangeRemove             = []string{"git", "restore", "--staged"}
-	cmdChangeDrop               = []string{"git", "checkout", "--"}
-	cmdChangeCommit             = []string{"git", "commit", "-m"}
-	cmdChangePush               = []string{"git", "push"}
-	cmdChangePull               = []string{"git", "pull"}
+	git_cmdConfigList               = []string{"git", "config", "--list"}
+	git_cmdRepoInfoTopLevel         = []string{"git", "rev-parse", "--show-toplevel"}
+	git_cmdRepoInfoCurrentBranch    = []string{"git", "rev-parse", "--abbrev-ref", "HEAD"}
+	git_cmdRepoInfoIsBare           = []string{"git", "rev-parse", "--is-bare-repository"}
+	git_cmdRepoInfoOriginURL        = []string{"git", "remote", "get-url", "origin"}
+	git_cmdRepoInit                 = []string{"git", "init"}
+	git_cmdRepoClone                = []string{"git", "clone"}
+	git_cmdFetchBranches            = []string{"git", "fetch", "--no-tags"}
+	git_cmdFetchTags                = []string{"git", "fetch", "--tags"}
+	git_cmdBranchListLocal          = []string{"git", "branch"}
+	git_cmdBranchListRemote         = []string{"git", "branch", "-r"}
+	git_cmdBranchLocalToRemote      = []string{"git", "for-each-ref", "--format=%(refname:short)->%(upstream:short)", "refs/heads"}
+	git_cmdBranchSwitch             = []string{"git", "switch"}
+	git_cmdBranchCreate             = []string{"git", "switch", "-c"} // create and switch
+	git_cmdBranchCreateFromExisting = []string{"git", "switch", "-c"} // create and switch "new-branch" from "existing-branch"
+	git_cmdBranchDeleteLocal        = []string{"git", "branch", "-d"}
+	git_cmdBranchDeleteLocalForce   = []string{"git", "branch", "-D"} // if there are unmerged commits
+	git_cmdBranchDeleteRemote       = []string{"git", "push", "origin", "--delete"}
+	git_cmdBranchMerge              = []string{"git", "merge"}
+	git_cmdBranchRebase             = []string{"git", "rebase"}
+	git_cmdChangeList               = []string{"git", "status"}
+	git_cmdChangeDiff               = []string{"git", "diff"}
+	git_cmdChangeDiffFile           = []string{"git", "diff", "--"}
+	git_cmdChangeAdd                = []string{"git", "add"}
+	git_cmdChangeRemove             = []string{"git", "restore", "--staged", "--"}
+	git_cmdChangeReset              = []string{"git", "restore", "--source", "HEAD", "--staged", "--worktree", "--"}
+	git_cmdCommitSave               = []string{"git", "commit", "-m"}
+	git_cmdCommitList               = []string{"git", "log", "--oneline", "--decorate"}
+	git_cmdCommitPull               = []string{"git", "pull"}
+	git_cmdCommitPush               = []string{"git", "push"}
+	git_cmdCommitUndo               = []string{"git", "revert", "--no-edit"}
+	git_cmdHeadVerify               = []string{"git", "rev-parse", "--verify", "HEAD"}
+	git_cmdStashList                = []string{"git", "stash", "list", "--format=%gd\t%gs"}
+	git_cmdStashPush                = []string{"git", "stash", "push", "-m"}
+	git_cmdStashDrop                = []string{"git", "stash", "drop"}
+	git_cmdRestoreFromSource        = []string{"git", "restore", "--source"}
+	git_cmdTagList                  = []string{"git", "tag", "--list"}
+	git_cmdTagPull                  = []string{"git", "fetch", "--tags"}
+	git_cmdTagCreate                = []string{"git", "tag"}
+	git_cmdTagDelete                = []string{"git", "tag", "-d"}
+	git_cmdTagPush                  = []string{"git", "push", "--tags"}
 )
 
 type git struct{}
 
-func New() *git {
+func New() spec.Backend {
 	return &git{}
 }

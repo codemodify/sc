@@ -8,21 +8,20 @@ import (
 	"goframework.io/cliflags"
 )
 
-func changeDropCommand(backend spec.Backend) *cliflags.Command {
+func changeResetCommand(backend spec.Backend) *cliflags.Command {
 	return &cliflags.Command{
-		Name:        "drop",
-		Description: "discard files from changes",
+		Name:        "reset",
+		Description: k_command_icon_change_reset + " reset  files, LOCAL",
 		Flags:       spec.ChangeFileFlags{},
 		Handler: func(cmd *cliflags.Command) {
 			flags, ok := cmd.Flags.(spec.ChangeFileFlags)
 			if !ok {
 				log.Fatalf("bad flags")
 			}
-			if err := backend.ChangeDrop(flags); err != nil {
+			if err := backend.ChangeReset(flags); err != nil {
 				fmt.Println(err)
 			}
-			output, _ := backend.ChangeList()
-			fmt.Println(output)
+			printChangeList(backend)
 		},
 	}
 }

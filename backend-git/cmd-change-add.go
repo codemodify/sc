@@ -6,10 +6,6 @@ import (
 )
 
 func (g *git) ChangeAdd(flags spec.ChangeFileFlags) error {
-	file := flags.File
-	if file == "*" {
-		file = "."
-	}
-	_, err := helpers.RunCommandWithOutput(append(cmdChangeAdd, file))
+	_, err := helpers.RunCommandWithOutput(append(git_cmdChangeAdd, normalizePathArg(flags.File)))
 	return err
 }

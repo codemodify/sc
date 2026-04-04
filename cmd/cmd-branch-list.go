@@ -10,7 +10,7 @@ import (
 func branchListCommand(backend spec.Backend) *cliflags.Command {
 	return &cliflags.Command{
 		Name:        "list",
-		Description: "list branches",
+		Description: k_command_icon_branch_list + " list   branch",
 		Flags:       spec.BranchListFlags{},
 		Handler: func(cmd *cliflags.Command) {
 			flags, ok := cmd.Flags.(spec.BranchListFlags)

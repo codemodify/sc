@@ -10,7 +10,7 @@ import (
 func branchDeleteCommand(backend spec.Backend) *cliflags.Command {
 	return &cliflags.Command{
 		Name:        "delete",
-		Description: "delete branches",
+		Description: k_command_icon_branch_delete + " delete branch",
 		Flags:       spec.BranchDeleteFlags{},
 		Handler: func(cmd *cliflags.Command) {
 			flags, ok := cmd.Flags.(spec.BranchDeleteFlags)

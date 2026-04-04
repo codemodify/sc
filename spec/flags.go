@@ -23,14 +23,53 @@ type BranchDeleteFlags struct {
 	Force  bool   `flagName:"force" flagDefault:"false" flagDescription:"force"`
 }
 
+type RepoInitFlags struct {
+	Backend string `flagName:"backend" flagRequired:"true" flagDescription:"backend name like git or svn"`
+}
+
+type RepoCloneFlags struct {
+	URL  string `flagName:"url" flagRequired:"true" flagDescription:"repository url"`
+	Path string `flagName:"path" flagDefault:"" flagDescription:"destination directory"`
+}
+
 type ChangeFileFlags struct {
 	File string `flagName:"file" flagRequired:"true" flagDescription:"file path"`
 }
 
-type ChangeCommitFlags struct {
+type CommitSaveFlags struct {
 	Note string `flagName:"note" flagRequired:"true" flagDescription:"change notes"`
 }
 
-type ConfigFlags struct {
-	Default bool `flagName:"default" flagDefault:"false" flagDescription:"true sets config in ~/.config/sc.json"`
+type ChangeDiffFlags struct {
+	File string `flagName:"file" flagDefault:"" flagDescription:"file path"`
+}
+
+type BranchMergeFlags struct {
+	Name string `flagName:"name" flagRequired:"true" flagDescription:"branch or ref name"`
+}
+
+type BranchRebaseFlags struct {
+	Name string `flagName:"name" flagRequired:"true" flagDescription:"branch or ref name"`
+}
+
+type StashAddFlags struct {
+	Name string `flagName:"name" flagRequired:"true" flagDescription:"stash name"`
+	File string `flagName:"file" flagRequired:"true" flagDescription:"file path"`
+}
+
+type StashRemoveFlags struct {
+	Name string `flagName:"name" flagRequired:"true" flagDescription:"stash name"`
+	File string `flagName:"file" flagRequired:"true" flagDescription:"file path"`
+}
+
+type StashDeleteFlags struct {
+	Name string `flagName:"name" flagRequired:"true" flagDescription:"stash name"`
+}
+
+type TagCreateFlags struct {
+	Name string `flagName:"name" flagRequired:"true" flagDescription:"tag name"`
+}
+
+type TagDeleteFlags struct {
+	Name string `flagName:"name" flagRequired:"true" flagDescription:"tag name"`
 }

@@ -9,9 +9,12 @@ import (
 )
 
 func (g *git) BranchSwitch(flags spec.BranchSwitchFlags) error {
-	branchSource := cmdBranchListLocal
+	branchSource := git_cmdBranchListLocal
 	if flags.Remote {
-		branchSource = cmdBranchListRemote
+		if _, err := helpers.RunCommandWithOutput(git_cmdFetchBranches); err != nil {
+			return err
+		}
+		branchSource = git_cmdBranchListRemote
 	}
 
 	out, err := helpers.RunCommandWithOutput(branchSource)
@@ -21,11 +24,11 @@ func (g *git) BranchSwitch(flags spec.BranchSwitchFlags) error {
 
 	for _, b := range spec.NewBranchesFromOutput(out) {
 		if b.Name == flags.Name {
-			cmd := append([]string{}, cmdBranchSwitch...)
+			cmd := append([]string{}, git_cmdBranchSwitch...)
 			if flags.Remote {
 				localName := flags.Name
-				if strings.Contains(flags.Name, "/") {
-					localName = strings.Split(flags.Name, "/")[1]
+				if _, after, ok := strings.Cut(flags.Name, "/"); ok {
+					localName = after
 				}
 				cmd = append(cmd, "-c", localName, flags.Name)
 			} else {

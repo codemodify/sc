@@ -11,7 +11,7 @@ import (
 func branchCreateCommand(backend spec.Backend) *cliflags.Command {
 	return &cliflags.Command{
 		Name:        "create",
-		Description: "create branches",
+		Description: k_command_icon_branch_create + " create branch",
 		Flags:       spec.BranchCreateFlags{},
 		Handler: func(cmd *cliflags.Command) {
 			flags, ok := cmd.Flags.(spec.BranchCreateFlags)

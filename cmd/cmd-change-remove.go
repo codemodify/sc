@@ -10,8 +10,9 @@ import (
 
 func changeRemoveCommand(backend spec.Backend) *cliflags.Command {
 	return &cliflags.Command{
-		Name:        "remove",
-		Description: "remove files from changes to commit",
+		Name: "remove",
+		// Description: "remove files from LOCAL CHANGES for commit",
+		Description: k_command_icon_change_remove + " remove files, LOCAL",
 		Flags:       spec.ChangeFileFlags{},
 		Handler: func(cmd *cliflags.Command) {
 			flags, ok := cmd.Flags.(spec.ChangeFileFlags)
@@ -21,8 +22,7 @@ func changeRemoveCommand(backend spec.Backend) *cliflags.Command {
 			if err := backend.ChangeRemove(flags); err != nil {
 				fmt.Println(err)
 			}
-			output, _ := backend.ChangeList()
-			fmt.Println(output)
+			printChangeList(backend)
 		},
 	}
 }

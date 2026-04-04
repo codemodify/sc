@@ -6,11 +6,11 @@ import (
 )
 
 func (g *git) BranchCreate(flags spec.BranchCreateFlags) error {
-	var err error
 	if flags.From != "" {
-		_, err = helpers.RunCommandWithOutput(append(cmdBranchCreateFromExisting, flags.Name, flags.From))
-	} else {
-		_, err = helpers.RunCommandWithOutput(append(cmdBranchCreate, flags.Name))
+		_, err := helpers.RunCommandWithOutput(append(git_cmdBranchCreateFromExisting, flags.Name, flags.From))
+		return err
 	}
+
+	_, err := helpers.RunCommandWithOutput(append(git_cmdBranchCreate, flags.Name))
 	return err
 }

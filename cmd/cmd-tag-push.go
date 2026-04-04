@@ -7,16 +7,15 @@ import (
 	"goframework.io/cliflags"
 )
 
-func changePushCommand(backend spec.Backend) *cliflags.Command {
+func tagPushCommand(backend spec.Backend) *cliflags.Command {
 	return &cliflags.Command{
 		Name:        "push",
-		Description: "push local changes to remote",
+		Description: k_command_icon_tag_push + " push   tags, LOCAL -> REMOTE",
 		Handler: func(cmd *cliflags.Command) {
-			if err := backend.ChangePush(); err != nil {
+			if err := backend.TagPush(); err != nil {
 				fmt.Println(err)
 			}
-			output, _ := backend.ChangeList()
-			fmt.Println(output)
+			printTagList(backend)
 		},
 	}
 }

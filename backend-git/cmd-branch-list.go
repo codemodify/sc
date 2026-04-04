@@ -13,29 +13,41 @@ func (g *git) BranchList(flags spec.BranchListFlags) ([]spec.Branch, []spec.Bran
 	localToRemote := map[string]string{}
 
 	if flags.Local {
-		if out, err := helpers.RunCommandWithOutput(cmdBranchListLocal); err == nil {
-			local = spec.NewBranchesFromOutput(out)
+		out, err := helpers.RunCommandWithOutput(git_cmdBranchListLocal)
+		if err != nil {
+			return nil, nil, nil, err
 		}
+		local = spec.NewBranchesFromOutput(out)
 	}
 
 	if flags.Remote {
-		helpers.RunCommandWithOutput(cmdFetchBranches)
-		if out, err := helpers.RunCommandWithOutput(cmdBranchListRemote); err == nil {
-			remote = spec.NewBranchesFromOutput(out)
-			if out, err := helpers.RunCommandWithOutput(cmdBranchLocalToRemote); err == nil {
-				for line := range strings.SplitSeq(out, "\n") {
-					line = strings.TrimSpace(strings.ReplaceAll(line, "'", ""))
-					parts := strings.Split(line, "->")
-					first, second := "", ""
-					if len(parts) > 0 {
-						first = strings.TrimSpace(parts[0])
-					}
-					if len(parts) > 1 {
-						second = strings.TrimSpace(parts[1])
-					}
-					localToRemote[first] = second
-				}
+		if _, err := helpers.RunCommandWithOutput(git_cmdFetchBranches); err != nil {
+			return nil, nil, nil, err
+		}
+
+		out, err := helpers.RunCommandWithOutput(git_cmdBranchListRemote)
+		if err != nil {
+			return nil, nil, nil, err
+		}
+		remote = spec.NewBranchesFromOutput(out)
+
+		out, err = helpers.RunCommandWithOutput(git_cmdBranchLocalToRemote)
+		if err != nil {
+			return nil, nil, nil, err
+		}
+		for line := range strings.SplitSeq(out, "\n") {
+			line = strings.TrimSpace(line)
+			if line == "" {
+				continue
 			}
+
+			first, second, _ := strings.Cut(line, "->")
+			first = strings.TrimSpace(first)
+			second = strings.TrimSpace(second)
+			if first == "" || second == "" {
+				continue
+			}
+			localToRemote[first] = second
 		}
 	}
 

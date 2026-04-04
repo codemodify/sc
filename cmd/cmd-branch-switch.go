@@ -12,7 +12,7 @@ import (
 func branchSwitchCommand(backend spec.Backend) *cliflags.Command {
 	return &cliflags.Command{
 		Name:        "switch",
-		Description: "switch branches",
+		Description: k_command_icon_branch_switch + " switch branch",
 		Flags:       spec.BranchSwitchFlags{},
 		Handler: func(cmd *cliflags.Command) {
 			flags, ok := cmd.Flags.(spec.BranchSwitchFlags)
@@ -25,6 +25,9 @@ func branchSwitchCommand(backend spec.Backend) *cliflags.Command {
 			}
 			local, remote, localToRemote, _ := backend.BranchList(spec.BranchListFlags{Local: flags.Local, Remote: flags.Remote})
 			spec.RenderBranchesToSTDOUT(local, remote, localToRemote)
+		},
+		Examples: []string{
+			"--name dev",
 		},
 	}
 }
