@@ -21,7 +21,7 @@ func (g *git) BranchList(flags spec.BranchListFlags) ([]spec.Branch, []spec.Bran
 	}
 
 	if flags.Remote {
-		if _, err := helpers.RunCommandWithOutput(git_cmdFetchBranches); err != nil {
+		if _, err := helpers.RunCommandWithOutput(git_cmdBranchListRemoteFetch); err != nil {
 			return nil, nil, nil, err
 		}
 
@@ -31,7 +31,7 @@ func (g *git) BranchList(flags spec.BranchListFlags) ([]spec.Branch, []spec.Bran
 		}
 		remote = spec.NewBranchesFromOutput(out)
 
-		out, err = helpers.RunCommandWithOutput(git_cmdBranchLocalToRemote)
+		out, err = helpers.RunCommandWithOutput(git_cmdBranchListLocalToRemote)
 		if err != nil {
 			return nil, nil, nil, err
 		}

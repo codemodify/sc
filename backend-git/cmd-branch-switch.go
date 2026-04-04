@@ -11,7 +11,7 @@ import (
 func (g *git) BranchSwitch(flags spec.BranchSwitchFlags) error {
 	branchSource := git_cmdBranchListLocal
 	if flags.Remote {
-		if _, err := helpers.RunCommandWithOutput(git_cmdFetchBranches); err != nil {
+		if _, err := helpers.RunCommandWithOutput(git_cmdBranchListRemoteFetch); err != nil {
 			return err
 		}
 		branchSource = git_cmdBranchListRemote

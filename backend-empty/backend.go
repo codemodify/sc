@@ -16,7 +16,8 @@ func unsupported() error {
 	return fmt.Errorf("unsupported SCS")
 }
 
-func (thisRef *empty) Config() (string, error)                           { return "", unsupported() }
+func (thisRef *empty) ConfigList() (string, error)                       { return "", unsupported() }
+func (thisRef *empty) ConfigSet(flags spec.ConfigSetFlags) error         { return unsupported() }
 func (thisRef *empty) RepoInfo() (string, error)                         { return "", unsupported() }
 func (thisRef *empty) RepoInit(flags spec.RepoInitFlags) (string, error) { return "", unsupported() }
 func (thisRef *empty) RepoClone(flags spec.RepoCloneFlags) (string, error) {

@@ -1,7 +1,8 @@
 package spec
 
 type Backend interface {
-	Config() (string, error)
+	ConfigList() (string, error)
+	ConfigSet(flags ConfigSetFlags) error
 
 	RepoInfo() (string, error)
 	RepoInit(flags RepoInitFlags) (string, error)

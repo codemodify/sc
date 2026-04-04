@@ -16,7 +16,8 @@ func notImplemented() error {
 	return fmt.Errorf("HG not implemented")
 }
 
-func (thisRef *hg) Config() (string, error)                           { return "", notImplemented() }
+func (thisRef *hg) ConfigList() (string, error)                       { return "", notImplemented() }
+func (thisRef *hg) ConfigSet(flags spec.ConfigSetFlags) error         { return notImplemented() }
 func (thisRef *hg) RepoInfo() (string, error)                         { return "", notImplemented() }
 func (thisRef *hg) RepoInit(flags spec.RepoInitFlags) (string, error) { return "", notImplemented() }
 func (thisRef *hg) RepoClone(flags spec.RepoCloneFlags) (string, error) {

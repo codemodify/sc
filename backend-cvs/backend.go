@@ -16,7 +16,8 @@ func notImplemented() error {
 	return fmt.Errorf("CVS not implemented")
 }
 
-func (thisRef *cvs) Config() (string, error)                           { return "", notImplemented() }
+func (thisRef *cvs) ConfigList() (string, error)                       { return "", notImplemented() }
+func (thisRef *cvs) ConfigSet(flags spec.ConfigSetFlags) error         { return notImplemented() }
 func (thisRef *cvs) RepoInfo() (string, error)                         { return "", notImplemented() }
 func (thisRef *cvs) RepoInit(flags spec.RepoInitFlags) (string, error) { return "", notImplemented() }
 func (thisRef *cvs) RepoClone(flags spec.RepoCloneFlags) (string, error) {

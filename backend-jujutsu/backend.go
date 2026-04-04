@@ -16,7 +16,8 @@ func notImplemented() error {
 	return fmt.Errorf("JJ not implemented")
 }
 
-func (thisRef *jj) Config() (string, error)                           { return "", notImplemented() }
+func (thisRef *jj) ConfigList() (string, error)                       { return "", notImplemented() }
+func (thisRef *jj) ConfigSet(flags spec.ConfigSetFlags) error         { return notImplemented() }
 func (thisRef *jj) RepoInfo() (string, error)                         { return "", notImplemented() }
 func (thisRef *jj) RepoInit(flags spec.RepoInitFlags) (string, error) { return "", notImplemented() }
 func (thisRef *jj) RepoClone(flags spec.RepoCloneFlags) (string, error) {

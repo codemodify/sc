@@ -2,7 +2,9 @@
 # mapping
 &nbsp;			| git								| sc								| remarks
 ----			|----								|----								|----
-general			| `git config --list`				| `sc config`						| show backend config
+general			| `git config --list`				| `sc config list`					| show backend config grouped by global + local
+&nbsp;			| `git config [--global] user.name/user.email`	| `sc config set [--global]`		| set backend user identity
+&nbsp;			| `git config [--global] url.<base>.insteadof <prefix>`	| `sc config set [--global] --url --instead-of`	| rewrite matching clone/fetch urls
 &nbsp;			| `git help`						| `sc help`							| the book of knowledge
 repo			| `git init`						| `sc repo init --backend git`		| new repo
 &nbsp;			| `git rev-parse --show-toplevel`	| `sc repo info`					| show repo details

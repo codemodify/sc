@@ -11,8 +11,8 @@ func (g *git) StashRemove(flags spec.StashRemoveFlags) error {
 		return err
 	}
 
-	file := normalizePathArg(flags.File)
-	cmd := append([]string{}, git_cmdRestoreFromSource...)
+	file := helpers.NormalizePathArg(flags.File)
+	cmd := append([]string{}, git_cmdStashRemove...)
 	cmd = append(cmd, stash.Ref, "--", file)
 	_, err = helpers.RunCommandWithOutput(cmd)
 	return err

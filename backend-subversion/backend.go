@@ -16,7 +16,8 @@ func notImplemented() error {
 	return fmt.Errorf("SVN not implemented")
 }
 
-func (thisRef *svn) Config() (string, error)                           { return "", notImplemented() }
+func (thisRef *svn) ConfigList() (string, error)                       { return "", notImplemented() }
+func (thisRef *svn) ConfigSet(flags spec.ConfigSetFlags) error         { return notImplemented() }
 func (thisRef *svn) RepoInfo() (string, error)                         { return "", notImplemented() }
 func (thisRef *svn) RepoInit(flags spec.RepoInitFlags) (string, error) { return "", notImplemented() }
 func (thisRef *svn) RepoClone(flags spec.RepoCloneFlags) (string, error) {
