@@ -19,8 +19,8 @@ func (g *git) StashAdd(flags spec.StashAddFlags) error {
 		}
 	}
 
-	file := normalizePathArg(flags.File)
-	cmd := append([]string{}, git_cmdStashPush...)
+	file := helpers.NormalizePathArg(flags.File)
+	cmd := append([]string{}, git_cmdStashAdd...)
 	cmd = append(cmd, flags.Name, "--", file)
 	_, err = helpers.RunCommandWithOutput(cmd)
 	return err

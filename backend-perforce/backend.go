@@ -16,7 +16,8 @@ func notImplemented() error {
 	return fmt.Errorf("PF not implemented")
 }
 
-func (thisRef *pf) Config() (string, error)                           { return "", notImplemented() }
+func (thisRef *pf) ConfigList() (string, error)                       { return "", notImplemented() }
+func (thisRef *pf) ConfigSet(flags spec.ConfigSetFlags) error         { return notImplemented() }
 func (thisRef *pf) RepoInfo() (string, error)                         { return "", notImplemented() }
 func (thisRef *pf) RepoInit(flags spec.RepoInitFlags) (string, error) { return "", notImplemented() }
 func (thisRef *pf) RepoClone(flags spec.RepoCloneFlags) (string, error) {
@@ -31,6 +32,7 @@ func (thisRef *pf) BranchCreate(flags spec.BranchCreateFlags) error { return not
 func (thisRef *pf) BranchDelete(flags spec.BranchDeleteFlags) error { return notImplemented() }
 func (thisRef *pf) BranchMerge(flags spec.BranchMergeFlags) error   { return notImplemented() }
 func (thisRef *pf) BranchRebase(flags spec.BranchRebaseFlags) error { return notImplemented() }
+func (thisRef *pf) BranchPR() (string, error)                       { return "", notImplemented() }
 func (thisRef *pf) ChangeList() (string, error)                     { return "", notImplemented() }
 func (thisRef *pf) ChangeDiff(flags spec.ChangeDiffFlags) (string, error) {
 	return "", notImplemented()

@@ -10,8 +10,10 @@ import (
 )
 
 const (
-	k_command_icon_version = "\u2709"
-	k_command_icon_config  = "\u2699"
+	k_command_icon_version     = "\u2709"
+	k_command_icon_config      = "\u2699"
+	k_command_icon_config_list = "\u2630"
+	k_command_icon_config_set  = "\u270E"
 
 	k_command_icon_repo_init  = "\u21AF"
 	k_command_icon_repo_clone = "\u2B07"
@@ -23,6 +25,7 @@ const (
 	k_command_icon_branch_switch = "\u21B9"
 	k_command_icon_branch_merge  = "\u2442"
 	k_command_icon_branch_rebase = "\u21B7"
+	k_command_icon_branch_pr     = "\u2197"
 
 	k_command_icon_commit_list = "\u2630"
 	k_command_icon_commit_pull = "\u2B07"
@@ -57,7 +60,6 @@ func InitCommands(backend spec.Backend, version string) *cliflags.Command {
 			"change list",
 		},
 	}
-
 	appRootCmd.AddCommand(versionCmd(version))
 	appRootCmd.AddCommand(configCmd(backend))
 	appRootCmd.AddCommand(repoCmd(backend))

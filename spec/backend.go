@@ -1,7 +1,8 @@
 package spec
 
 type Backend interface {
-	Config() (string, error)
+	ConfigList() (string, error)
+	ConfigSet(flags ConfigSetFlags) error
 
 	RepoInfo() (string, error)
 	RepoInit(flags RepoInitFlags) (string, error)
@@ -13,6 +14,7 @@ type Backend interface {
 	BranchSwitch(flags BranchSwitchFlags) error
 	BranchMerge(flags BranchMergeFlags) error
 	BranchRebase(flags BranchRebaseFlags) error
+	BranchPR() (string, error)
 
 	CommitList() (string, error)
 	CommitPull() error

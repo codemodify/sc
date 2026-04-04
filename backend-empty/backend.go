@@ -16,7 +16,8 @@ func unsupported() error {
 	return fmt.Errorf("unsupported SCS")
 }
 
-func (thisRef *empty) Config() (string, error)                           { return "", unsupported() }
+func (thisRef *empty) ConfigList() (string, error)                       { return "", unsupported() }
+func (thisRef *empty) ConfigSet(flags spec.ConfigSetFlags) error         { return unsupported() }
 func (thisRef *empty) RepoInfo() (string, error)                         { return "", unsupported() }
 func (thisRef *empty) RepoInit(flags spec.RepoInitFlags) (string, error) { return "", unsupported() }
 func (thisRef *empty) RepoClone(flags spec.RepoCloneFlags) (string, error) {
@@ -31,6 +32,7 @@ func (thisRef *empty) BranchCreate(flags spec.BranchCreateFlags) error { return 
 func (thisRef *empty) BranchDelete(flags spec.BranchDeleteFlags) error { return unsupported() }
 func (thisRef *empty) BranchMerge(flags spec.BranchMergeFlags) error   { return unsupported() }
 func (thisRef *empty) BranchRebase(flags spec.BranchRebaseFlags) error { return unsupported() }
+func (thisRef *empty) BranchPR() (string, error)                       { return "", unsupported() }
 func (thisRef *empty) ChangeList() (string, error)                     { return "", unsupported() }
 func (thisRef *empty) ChangeDiff(flags spec.ChangeDiffFlags) (string, error) {
 	return "", unsupported()

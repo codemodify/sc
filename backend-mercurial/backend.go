@@ -16,7 +16,8 @@ func notImplemented() error {
 	return fmt.Errorf("HG not implemented")
 }
 
-func (thisRef *hg) Config() (string, error)                           { return "", notImplemented() }
+func (thisRef *hg) ConfigList() (string, error)                       { return "", notImplemented() }
+func (thisRef *hg) ConfigSet(flags spec.ConfigSetFlags) error         { return notImplemented() }
 func (thisRef *hg) RepoInfo() (string, error)                         { return "", notImplemented() }
 func (thisRef *hg) RepoInit(flags spec.RepoInitFlags) (string, error) { return "", notImplemented() }
 func (thisRef *hg) RepoClone(flags spec.RepoCloneFlags) (string, error) {
@@ -31,6 +32,7 @@ func (thisRef *hg) BranchCreate(flags spec.BranchCreateFlags) error { return not
 func (thisRef *hg) BranchDelete(flags spec.BranchDeleteFlags) error { return notImplemented() }
 func (thisRef *hg) BranchMerge(flags spec.BranchMergeFlags) error   { return notImplemented() }
 func (thisRef *hg) BranchRebase(flags spec.BranchRebaseFlags) error { return notImplemented() }
+func (thisRef *hg) BranchPR() (string, error)                       { return "", notImplemented() }
 func (thisRef *hg) ChangeList() (string, error)                     { return "", notImplemented() }
 func (thisRef *hg) ChangeDiff(flags spec.ChangeDiffFlags) (string, error) {
 	return "", notImplemented()

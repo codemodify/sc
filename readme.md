@@ -30,42 +30,45 @@
 		- `TAG` - label a `COMMIT`, ex: `v1.0.0` or `v2026.04.03`
 
 # commands
-_command_															| _info_
-----																|----
-`sc help`															| shows help
-`sc config`															| show backend configuration
-&nbsp;																| &nbsp;
-`sc repo info`														| show `REPO` details
-`sc repo init --backend git`										| init a `REPO`
-`sc repo clone --url https://user.github.com/project.git`			| clone a `REPO`
-&nbsp;																| &nbsp;
-`sc branch list`													| list local `BRANCHES`
-`sc branch list --remote`											| list local `BRANCHES` + remote
-`sc branch create --name feature-A`									| create a new `BRANCH`
-`sc branch delete --name feature-A`									| delete a `BRANCH`
-`sc branch switch --name feature-A`									| switch a `BRANCH`
-`sc branch merge  --name feature-A`									| merge  a `BRANCH`
-`sc branch rebase --name feature-A`									| rebase a `BRANCH`
-&nbsp;																| &nbsp;
-`sc commit list`													| list local `COMMITS`
-`sc commit pull`													| download + merge `COMMITS`
-`sc commit undo`													| undo last `COMMIT`
-`sc commit save --note "message"`									| convert local `CHANGE` to `COMMIT`
-`sc commit push`													| push local `COMMITS` to server
-&nbsp;																| &nbsp;
-`sc change list`													| list local `CHANGES`
-`sc change add    --file file.text`									| add to local `CHANGES`
-`sc change remove --file file.text`									| remove from local `CHANGES`
-`sc change reset  --file file.text`									| reset a file to its original state
-`sc change diff`													| show the diff
-&nbsp;																| &nbsp;
-`sc stash list`														| list `STASHES`
-`sc stash add     --name stash-one --file file.text`				| add to `STASH`
-`sc stash remove  --name stash-one --file file.text`				| remove from `STASH`
-`sc stash delete  --name stash-one`									| delete `STASH`
-&nbsp;																| &nbsp;
-`sc tag list`														| list `TAGS`
-`sc tag pull`														| pull `TAGS`
-`sc tag create --name v2026.04.03`									| create a new `TAG`
-`sc tag delete --name v2026.04.03`									| delete a `TAG`
-`sc tag push`														| push `TAGS`
+_command_																			| _info_
+----																				|----
+`sc help`																			| shows help
+`sc config list`																	| show backend configuration, grouped by global + local
+`sc config set --name "First Last" --email first@example.com`						| set backend user name + email
+`sc config set --url git@github.com:user/ --instead-of https://github.com/user/`	| set a git `insteadof` rewrite rule
+&nbsp;																				| &nbsp;
+`sc repo info`																		| show `REPO` details
+`sc repo init --backend git`														| init a `REPO`
+`sc repo clone --url https://user.github.com/project.git`							| clone a `REPO`
+&nbsp;																				| &nbsp;
+`sc branch list`																	| list local `BRANCHES`
+`sc branch list --remote`															| list local `BRANCHES` + remote
+`sc branch create --name feature-A`													| create a new `BRANCH`
+`sc branch delete --name feature-A`													| delete a `BRANCH`
+`sc branch switch --name feature-A`													| switch a `BRANCH`
+`sc branch merge  --name feature-A`													| merge  a `BRANCH`
+`sc branch rebase --name feature-A`													| rebase a `BRANCH`
+`sc branch pr`																		| print browser URL to create a `PR` from the current `BRANCH`
+&nbsp;																				| &nbsp;
+`sc commit list`																	| list local `COMMITS`
+`sc commit pull`																	| download + merge `COMMITS`
+`sc commit undo`																	| undo last `COMMIT`
+`sc commit save --note "message"`													| convert local `CHANGE` to `COMMIT`
+`sc commit push`																	| push local `COMMITS` to server
+&nbsp;																				| &nbsp;
+`sc change list`																	| list local `CHANGES`
+`sc change add    --file file.text`													| add to local `CHANGES`
+`sc change remove --file file.text`													| remove from local `CHANGES`
+`sc change reset  --file file.text`													| reset a file to its original state
+`sc change diff`																	| show the diff
+&nbsp;																				| &nbsp;
+`sc stash list`																		| list `STASHES`
+`sc stash add     --name stash-one --file file.text`								| add to `STASH`
+`sc stash remove  --name stash-one --file file.text`								| remove from `STASH`
+`sc stash delete  --name stash-one`													| delete `STASH`
+&nbsp;																				| &nbsp;
+`sc tag list`																		| list `TAGS`
+`sc tag pull`																		| pull `TAGS`
+`sc tag create --name v2026.04.03`													| create a new `TAG`
+`sc tag delete --name v2026.04.03`													| delete a `TAG`
+`sc tag push`																		| push `TAGS`

@@ -33,3 +33,11 @@ func RunCommandWithOutput(commandWithArgs []string) (string, error) {
 
 	return stdOutBuffer.String(), nil
 }
+
+func NormalizePathArg(path string) string {
+	if path == "*" {
+		return "."
+	}
+
+	return path
+}

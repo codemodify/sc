@@ -11,6 +11,6 @@ func (g *git) StashDelete(flags spec.StashDeleteFlags) error {
 		return err
 	}
 
-	_, err = helpers.RunCommandWithOutput(append(git_cmdStashDrop, stash.Ref))
+	_, err = helpers.RunCommandWithOutput(append(git_cmdStashDelete, stash.Ref))
 	return err
 }
